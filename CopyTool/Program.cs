@@ -7,7 +7,7 @@ namespace CopyTool
 	{
 		static void Main(string[] args)
 		{
-			string GameDirectory = "D:/SteamLibrary/steamapps/common/Grand Theft Auto V";
+			string GameDirectory = "D:/SteamLibrary/steamapps/common/Grand Theft Auto V Enhanced";
 
 			string GameScriptDirectory = $"{GameDirectory}/GTA5Trainer";
 

@@ -41,6 +41,7 @@
     <Compile Include="GetInCar.cs" />
     <Compile Include="InvincibleCar.cs" />
     <Compile Include="InvincibleWheel.cs" />
+    <Compile Include="MaxUpgradeCar.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RandomPaintCar.cs" />
     <Compile Include="SafeBelt.cs" />

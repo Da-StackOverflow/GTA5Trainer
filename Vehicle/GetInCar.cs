@@ -27,7 +27,7 @@ namespace Vehicle
 				SetTips("没有空座位");
 				return;
 			}
-			SetTips("没有瞄准到汽车");
+			SetTips("没有瞄准到载具");
 		}
 	}
 }

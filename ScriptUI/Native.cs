@@ -6,14 +6,14 @@ using System.Runtime.CompilerServices;
 
 namespace ScriptUI
 {
-	internal unsafe static class Native
+	internal static unsafe class Native
 	{
 		#region DLLImport
 		private static class ScriptHookV
 		{
-			private const string Libiary = "ScriptHookV.dll";
+			private const string Library = "ScriptHookV.dll";
 
-			[DllImport(Libiary, EntryPoint = "?createTexture@@YAHPEBD@Z")]
+			[DllImport(Library, EntryPoint = "?createTexture@@YAHPEBD@Z")]
 			internal static extern int createTexture(byte* texFileName);
 
 			// Draw texture
@@ -36,32 +36,32 @@ namespace ScriptUI
 			//	1440x900 and 1024x768 screen resolutions, use windowed mode for this
 			//	Can be called only in the same thread as natives
 
-			[DllImport(Libiary, EntryPoint = "?drawTexture@@YAXHHHHMMMMMMMMMMMM@Z")]
+			[DllImport(Library, EntryPoint = "?drawTexture@@YAXHHHHMMMMMMMMMMMM@Z")]
 			internal static extern void drawTexture(int id, int index, int level, int time, float sizeX, float sizeY, float centerX, float centerY, float posX, float posY, float rotation, float screenHeightScaleFactor, float r, float g, float b, float a);
 
-			[DllImport(Libiary, EntryPoint = "?scriptWait@@YAXK@Z")]
+			[DllImport(Library, EntryPoint = "?scriptWait@@YAXK@Z")]
 			internal static extern void scriptWait(uint time);
 
-			[DllImport(Libiary, EntryPoint = "?nativeInit@@YAX_K@Z")]
+			[DllImport(Library, EntryPoint = "?nativeInit@@YAX_K@Z")]
 			internal static extern void nativeInit(ulong hash);
-			[DllImport(Libiary, EntryPoint = "?nativePush64@@YAX_K@Z")]
+			[DllImport(Library, EntryPoint = "?nativePush64@@YAX_K@Z")]
 			internal static extern void nativePush64(ulong val);
-			[DllImport(Libiary, EntryPoint = "?nativeCall@@YAPEA_KXZ")]
+			[DllImport(Library, EntryPoint = "?nativeCall@@YAPEA_KXZ")]
 			internal static extern ulong* nativeCall();
 
-			[DllImport(Libiary, EntryPoint = "?getGlobalPtr@@YAPEA_KH@Z")]
+			[DllImport(Library, EntryPoint = "?getGlobalPtr@@YAPEA_KH@Z")]
 			internal static extern ulong* getGlobalPtr(int globalId);
 
-			[DllImport(Libiary, EntryPoint = "?worldGetAllVehicles@@YAHPEAHH@Z")]
+			[DllImport(Library, EntryPoint = "?worldGetAllVehicles@@YAHPEAHH@Z")]
 			internal static extern int worldGetAllVehicles(int* arr, int arrSize);
-			[DllImport(Libiary, EntryPoint = "?worldGetAllPeds@@YAHPEAHH@Z")]
+			[DllImport(Library, EntryPoint = "?worldGetAllPeds@@YAHPEAHH@Z")]
 			internal static extern int worldGetAllPeds(int* arr, int arrSize);
-			[DllImport(Libiary, EntryPoint = "?worldGetAllObjects@@YAHPEAHH@Z")]
+			[DllImport(Library, EntryPoint = "?worldGetAllObjects@@YAHPEAHH@Z")]
 			internal static extern int worldGetAllObjects(int* arr, int arrSize);
-			[DllImport(Libiary, EntryPoint = "?worldGetAllPickups@@YAHPEAHH@Z")]
+			[DllImport(Library, EntryPoint = "?worldGetAllPickups@@YAHPEAHH@Z")]
 			internal static extern int worldGetAllPickups(int* arr, int arrSize);
 
-			[DllImport(Libiary, EntryPoint = "?getGameVersion@@YA?AW4eGameVersion@@XZ")]
+			[DllImport(Library, EntryPoint = "?getGameVersion@@YA?AW4eGameVersion@@XZ")]
 			internal static extern GameVersion getGameVersion();
 		}
 
@@ -230,31 +230,31 @@ namespace ScriptUI
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		private static void DrawTexture(int id, int index, int level, int time, float sizeX, float sizeY, float centerX, float centerY, float posX, float posY, float rotation, float screenHeightScaleFactor, float r, float g, float b, float a)
+		public static void DrawTexture(int id, int index, int level, int time, float sizeX, float sizeY, float centerX, float centerY, float posX, float posY, float rotation, float screenHeightScaleFactor, float r, float g, float b, float a)
 		{
 			_drawTexture(id, index, level, time, sizeX, sizeY, centerX, centerY, posX, posY, rotation, screenHeightScaleFactor, r, g, b, a);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		private static int WorldGetAllVehicles(int* arr, int arrSize)
+		public static int WorldGetAllVehicles(int* arr, int arrSize)
 		{
 			return _worldGetAllVehicles(arr, arrSize);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		private static int WorldGetAllPeds(int* arr, int arrSize)
+		public static int WorldGetAllPeds(int* arr, int arrSize)
 		{
 			return _worldGetAllPeds(arr, arrSize);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		private static int WorldGetAllObjects(int* arr, int arrSize)
+		public static int WorldGetAllObjects(int* arr, int arrSize)
 		{
 			return _worldGetAllObjects(arr, arrSize);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		private static int WorldGetAllPickups(int* arr, int arrSize)
+		public static int WorldGetAllPickups(int* arr, int arrSize)
 		{
 			return _worldGetAllPickups(arr, arrSize);
 		}
