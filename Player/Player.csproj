@@ -48,6 +48,7 @@
     <Compile Include="FixPlayer.cs" />
     <Compile Include="GetTeleportCurrentCords.cs" />
     <Compile Include="GetTeleportMarkerCords.cs" />
+    <Compile Include="MaxPlayerStats.cs" />
     <Compile Include="ModifyWantedLevel.cs" />
     <Compile Include="NeverWanted.cs" />
     <Compile Include="NoNoise.cs" />

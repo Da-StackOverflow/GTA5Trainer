@@ -31,6 +31,7 @@ namespace Player
 				menu.AddItem(new UnlimitedAbility("无限特殊能力"));
 				menu.AddItem(new UnlimitedStamina("无限体力"));
 				menu.AddItem(new UnlimitedBreath("无限氧气"));
+				menu.AddItem(new MaxPlayerStats("提升全部技能"));
 				menu.AddItem(new NoNoise("无声"));
 				menu.AddItem(new SubMenu("增加金钱", GetOrCreateAddCashMenu));
 				menu.AddItem(new SubMenu("生成NPC", GetOrCreateSpawnPedMenu));
