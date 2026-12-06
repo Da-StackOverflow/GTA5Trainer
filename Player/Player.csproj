@@ -62,6 +62,7 @@
     <Compile Include="SpawnPed.cs" />
     <Compile Include="SuperJump.cs" />
     <Compile Include="Teleport.cs" />
+    <Compile Include="TeleportCheckpoint.cs" />
     <Compile Include="TeleportMarker.cs" />
     <Compile Include="UnlimitedAbility.cs" />
     <Compile Include="UnlimitedBreath.cs" />

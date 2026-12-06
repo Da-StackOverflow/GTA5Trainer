@@ -5,7 +5,7 @@ namespace Vehicle
 {
 	internal sealed class SafeBelt : UpdateableItem
 	{
-		public SafeBelt(string caption) : base(caption)
+		public SafeBelt(string caption) : base(caption, true)
 		{
 		}
 

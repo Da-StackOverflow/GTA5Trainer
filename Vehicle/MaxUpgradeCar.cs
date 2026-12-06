@@ -69,6 +69,8 @@ namespace Vehicle
 			TOGGLE_VEHICLE_MOD(veh, 18, true); // turbo
 			TOGGLE_VEHICLE_MOD(veh, 20, true); // tire smoke
 			TOGGLE_VEHICLE_MOD(veh, 22, true); // xenon
+			SET_VEHICLE_TYRES_CAN_BURST(veh, false);
+			SET_VEHICLE_WHEELS_CAN_BREAK(veh, false);
 
 			SET_VEHICLE_WINDOW_TINT(veh, 1);
 			SET_VEHICLE_TYRE_SMOKE_COLOR(veh, 0, 0, 0);

@@ -219,6 +219,7 @@ namespace Player
 			{
 				menu = new Menu("传送");
 				menu.AddItem(new TeleportMarker("传送到地图标记点"));
+				menu.AddItem(new TeleportCheckpoint("传送到当前任务检查点"));
 				menu.AddItem(new GetTeleportCurrentCords("显示当前玩家位置坐标"));
 				menu.AddItem(new GetTeleportMarkerCords("显示地图标记点坐标"));
 				menu.AddItem(new Teleport("武装国度", 16.652f, -1116.532f, 29.791f));

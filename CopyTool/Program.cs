@@ -18,7 +18,7 @@ namespace CopyTool
 				Directory.CreateDirectory(GameScriptDirectory);
 			}
 
-			bool gameRunning = true;
+			bool gameRunning = false;
 
 			if (!gameRunning)
 			{
