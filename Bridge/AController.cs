@@ -1,13 +1,12 @@
-﻿using System;
+using System;
 
-namespace Bridge
+namespace Bridge;
+
+public abstract class AController : IDisposable
 {
-	public abstract class AController : IDisposable
-	{
-		internal protected bool _isReload = false;
-		internal protected abstract void Update();
-		internal protected abstract void OnInput(uint key, bool isUpNow);
+	internal protected bool _isReload = false;
+	internal protected abstract void Update();
+	internal protected abstract void OnInput(uint key, bool isUpNow);
 
-		public abstract void Dispose();
-	}
+	public abstract void Dispose();
 }

@@ -1,17 +1,14 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Player
-{
-	internal sealed class RestoreStamina : TriggerItem
-	{
-		public RestoreStamina(string caption) : base(caption)
-		{
-		}
+namespace Player;
 
-		protected override void OnExecute()
-		{
-			RESET_PLAYER_STAMINA(PlayerID);
-		}
+[Trigger]
+internal sealed partial class RestoreStamina
+{
+	[On]
+	private void Execute()
+	{
+		RESET_PLAYER_STAMINA(PlayerID);
 	}
 }

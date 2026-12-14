@@ -1,22 +1,20 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Other
+namespace Other;
+
+[Switch]
+internal sealed partial class RandomBoats
 {
-	internal sealed class RandomBoats : SwitchItem
+	[On]
+	private void Activate()
 	{
-		public RandomBoats(string caption) : base(caption)
-		{
-		}
+		SET_RANDOM_BOATS(true);
+	}
 
-		protected override void OnActive()
-		{
-			SET_RANDOM_BOATS(true);
-		}
-
-		protected override void OnInactive()
-		{
-			SET_RANDOM_BOATS(false);
-		}
+	[Off]
+	private void Deactivate()
+	{
+		SET_RANDOM_BOATS(false);
 	}
 }

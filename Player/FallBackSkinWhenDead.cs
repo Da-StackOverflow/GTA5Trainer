@@ -1,29 +1,25 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Player
+namespace Player;
+
+[Update]
+internal sealed partial class FallBackSkinWhenDead
 {
-	internal sealed class FallBackSkinWhenDead : UpdateableItem
+	[Pending]
+	private void Tick()
 	{
-		public FallBackSkinWhenDead(string caption) : base(caption)
+		if (GlobalValue.GetBoolValue("Player.ChangeSkin.ChangedSkin"))
 		{
-
-		}
-
-		protected override void OnUpdate()
-		{
-			if (GlobalValue.GetBoolValue("Player.ChangeSkin.ChangedSkin"))
+			if (!DOES_ENTITY_EXIST(PlayerPed))
 			{
-				if (!DOES_ENTITY_EXIST(PlayerPed))
-				{
-					return;
-				}
+				return;
+			}
 
-				if (IS_ENTITY_DEAD(PlayerPed, false) || IS_PLAYER_BEING_ARRESTED(PlayerID, true))
-				{
-					SET_PED_DEFAULT_COMPONENT_VARIATION(PlayerPed);
-					GlobalValue.SetBoolValue("Player.ChangeSkin.ChangedSkin", false);
-				}
+			if (IS_ENTITY_DEAD(PlayerPed, false) || IS_PLAYER_BEING_ARRESTED(PlayerID, true))
+			{
+				SET_PED_DEFAULT_COMPONENT_VARIATION(PlayerPed);
+				GlobalValue.SetBoolValue("Player.ChangeSkin.ChangedSkin", false);
 			}
 		}
 	}

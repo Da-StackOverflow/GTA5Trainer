@@ -1,20 +1,17 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Weapon
-{
-	internal sealed class ExplosiveMelee : UpdateableItem
-	{
-		public ExplosiveMelee(string caption) : base(caption)
-		{
-		}
+namespace Weapon;
 
-		protected override void OnUpdate()
+[Update]
+internal sealed partial class ExplosiveMelee
+{
+	[Pending]
+	private void Tick()
+	{
+		if (DOES_ENTITY_EXIST(PlayerPed))
 		{
-			if (DOES_ENTITY_EXIST(PlayerPed))
-			{
-				SET_EXPLOSIVE_MELEE_THIS_FRAME(PlayerID);
-			}
+			SET_EXPLOSIVE_MELEE_THIS_FRAME(PlayerID);
 		}
 	}
 }

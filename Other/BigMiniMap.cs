@@ -1,22 +1,20 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Other
+namespace Other;
+
+[Switch]
+internal sealed partial class BigMiniMap
 {
-	internal sealed partial class BigMiniMap : SwitchItem
+	[On]
+	private void Activate()
 	{
-		public BigMiniMap(string title) : base(title)
-		{
-		}
+		SET_BIGMAP_ACTIVE(true, false);
+	}
 
-		protected override void OnActive()
-		{
-			SET_BIGMAP_ACTIVE(true, false);
-		}
-
-		protected override void OnInactive()
-		{
-			SET_BIGMAP_ACTIVE(false, false);
-		}
+	[Off]
+	private void Deactivate()
+	{
+		SET_BIGMAP_ACTIVE(false, false);
 	}
 }

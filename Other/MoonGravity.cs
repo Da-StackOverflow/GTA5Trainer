@@ -1,23 +1,20 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Other
+namespace Other;
+
+[Switch]
+internal sealed partial class MoonGravity
 {
-	internal sealed class MoonGravity : SwitchItem
+	[On]
+	private void Activate()
 	{
-		public MoonGravity(string caption) : base(caption)
-		{
-		}
+		SET_GRAVITY_LEVEL(2);
+	}
 
-		protected override
-		void OnActive()
-		{
-			SET_GRAVITY_LEVEL(2);
-		}
-
-		protected override void OnInactive()
-		{
-			SET_GRAVITY_LEVEL(0);
-		}
+	[Off]
+	private void Deactivate()
+	{
+		SET_GRAVITY_LEVEL(0);
 	}
 }

@@ -1,22 +1,19 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Weapon
+namespace Weapon;
+
+[Trigger]
+internal sealed partial class GetAllWeapons
 {
-	internal sealed class GetAllWeapons : TriggerItem
+	[On]
+	private void Execute()
 	{
-		public GetAllWeapons(string caption) : base(caption)
+		var length = WeaponResources.WeaponsInfos.Length;
+		for (int i = 0; i < length; i++)
 		{
+			GIVE_WEAPON_TO_PED(PlayerPed, GET_HASH_KEY(WeaponResources.WeaponsInfos[i].HashKey), 9999, false, true);
 		}
 
-		protected override void OnExecute()
-		{
-			var length = WeaponResources.WeaponsInfos.Length;
-			for (int i = 0; i < length; i++)
-			{
-				GIVE_WEAPON_TO_PED(PlayerPed, GET_HASH_KEY(WeaponResources.WeaponsInfos[i].HashKey), 9999, false, true);
-			}
-
-		}
 	}
 }

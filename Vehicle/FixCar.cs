@@ -1,22 +1,19 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Vehicle
-{
-	internal sealed class FixCar : TriggerItem
-	{
-		public FixCar(string caption) : base(caption)
-		{
-		}
+namespace Vehicle;
 
-		protected override void OnExecute()
+[Trigger]
+internal sealed partial class FixCar
+{
+	[On]
+	private void Execute()
+	{
+		if (IS_PED_IN_ANY_VEHICLE(PlayerPed, true))
 		{
-			if (IS_PED_IN_ANY_VEHICLE(PlayerPed, true))
-			{
-				SET_VEHICLE_FIXED(GET_VEHICLE_PED_IS_USING(PlayerPed));
-				return;
-			}
-			SetTips("请先进入车辆");
+			SET_VEHICLE_FIXED(GET_VEHICLE_PED_IS_USING(PlayerPed));
+			return;
 		}
+		SetTips("请先进入车辆");
 	}
 }

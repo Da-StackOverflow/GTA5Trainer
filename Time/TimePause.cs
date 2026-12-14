@@ -1,23 +1,20 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Time
+namespace Time;
+
+[Switch]
+internal sealed partial class TimePause
 {
-	class TimePause : SwitchItem
+	[On]
+	private void Activate()
 	{
-		public TimePause(string caption) : base(caption)
-		{
-		}
+		PAUSE_CLOCK(true);
+	}
 
-		protected override
-		void OnActive()
-		{
-			PAUSE_CLOCK(true);
-		}
-
-		protected override void OnInactive()
-		{
-			PAUSE_CLOCK(false);
-		}
+	[Off]
+	private void Deactivate()
+	{
+		PAUSE_CLOCK(false);
 	}
 }

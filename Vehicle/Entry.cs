@@ -1,270 +1,206 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static Vehicle.VehicleResources;
 
-namespace Vehicle
+namespace Vehicle;
+
+public class Entry : AScriptEntry
 {
-	public class Entry : AScriptEntry
+	protected override void OnInit()
 	{
-		protected override void OnInit()
-		{
-			Log.Info("Vehicle OnInit");
-			_controller.MainMenu.AddItem(new SubMenu("车辆系统", GetOrCreateVehicleMenu));
-		}
+		Log.Info("Vehicle OnInit");
+		_controller.MainMenu.AddItem(new SubMenu("车辆系统", GetOrCreateVehicleMenu));
+	}
 
-		private Menu GetOrCreateSpawnCarMenu()
+	private ExecuteItem[] GetOrCreateSpawnCarMenu()
+	{
+		var items = new ExecuteItem[Car.Length];
+		var index = 0;
+		for (var i = 0; i < Car.Length; i++)
 		{
-			if (!_controller.TryGetMenu("生成汽车", out Menu menu))
-			{
-				menu = new Menu("生成汽车");
-				var length = Car.Length;
-				for (var i = 0; i < length; i++)
-				{
-					menu.AddItem(new SpawnCar(Car[i]));
-				}
-				_controller.Register(menu);
-				
-			}
-			return menu;
+			items[index++] = new SpawnCar(Car[i].Name, Car[i]);
 		}
+		return items;
+	}
 
-		private Menu GetOrCreateSpawnHelicopterMenu()
+	private ExecuteItem[] GetOrCreateSpawnHelicopterMenu()
+	{
+		var items = new ExecuteItem[Helicopter.Length];
+		var index = 0;
+		for (var i = 0; i < Helicopter.Length; i++)
 		{
-			if (!_controller.TryGetMenu("生成直升机", out Menu menu))
-			{
-				menu = new Menu("生成直升机");
-				var length = Helicopter.Length;
-				for (var i = 0; i < length; i++)
-				{
-					menu.AddItem(new SpawnCar(Helicopter[i]));
-				}
-				_controller.Register(menu);
-			}
-			return menu;
+			items[index++] = new SpawnCar(Helicopter[i].Name, Helicopter[i]);
 		}
+		return items;
+	}
 
-		private Menu GetOrCreateSpawnBikeMenu()
+	private ExecuteItem[] GetOrCreateSpawnBikeMenu()
+	{
+		var items = new ExecuteItem[Bike.Length];
+		var index = 0;
+		for (var i = 0; i < Bike.Length; i++)
 		{
-			if (!_controller.TryGetMenu("生成摩托车", out Menu menu))
-			{
-				menu = new Menu("生成摩托车");
-				var length = Bike.Length;
-				for (var i = 0; i < length; i++)
-				{
-					menu.AddItem(new SpawnCar(Bike[i]));
-				}
-				_controller.Register(menu);
-			}
-			return menu;
+			items[index++] = new SpawnCar(Bike[i].Name, Bike[i]);
 		}
+		return items;
+	}
 
-		private Menu GetOrCreateSpawnPlaneMenu()
+	private ExecuteItem[] GetOrCreateSpawnPlaneMenu()
+	{
+		var items = new ExecuteItem[Plane.Length];
+		var index = 0;
+		for (var i = 0; i < Plane.Length; i++)
 		{
-			if (!_controller.TryGetMenu("生成飞机", out Menu menu))
-			{
-				menu = new Menu("生成飞机");
-				var length = Plane.Length;
-				for (var i = 0; i < length; i++)
-				{
-					menu.AddItem(new SpawnCar(Plane[i]));
-				}
-				_controller.Register(menu);
-			}
-			return menu;
+			items[index++] = new SpawnCar(Plane[i].Name, Plane[i]);
 		}
+		return items;
+	}
 
-		private Menu GetOrCreateSpawnAmphibiousAutomobileMenu()
+	private ExecuteItem[] GetOrCreateSpawnAmphibiousAutomobileMenu()
+	{
+		var items = new ExecuteItem[AmphibiousAutomobile.Length];
+		var index = 0;
+		for (var i = 0; i < AmphibiousAutomobile.Length; i++)
 		{
-			if (!_controller.TryGetMenu("生成水陆两栖车", out Menu menu))
-			{
-				menu = new Menu("生成水陆两栖车");
-				var length = AmphibiousAutomobile.Length;
-				for (var i = 0; i < length; i++)
-				{
-					menu.AddItem(new SpawnCar(AmphibiousAutomobile[i]));
-				}
-				_controller.Register(menu);
-			}
-			return menu;
+			items[index++] = new SpawnCar(AmphibiousAutomobile[i].Name, AmphibiousAutomobile[i]);
 		}
+		return items;
+	}
 
-		private Menu GetOrCreateSpawnTrailerMenu()
+	private ExecuteItem[] GetOrCreateSpawnTrailerMenu()
+	{
+		var items = new ExecuteItem[Trailer.Length];
+		var index = 0;
+		for (var i = 0; i < Trailer.Length; i++)
 		{
-			if (!_controller.TryGetMenu("生成拖车", out Menu menu))
-			{
-				menu = new Menu("生成拖车");
-				var length = Trailer.Length;
-				for (var i = 0; i < length; i++)
-				{
-					menu.AddItem(new SpawnCar(Trailer[i]));
-				}
-				_controller.Register(menu);
-			}
-			return menu;
+			items[index++] = new SpawnCar(Trailer[i].Name, Trailer[i]);
 		}
+		return items;
+	}
 
-		private Menu GetOrCreateSpawnSubmarineMenu()
+	private ExecuteItem[] GetOrCreateSpawnSubmarineMenu()
+	{
+		var items = new ExecuteItem[Submarine.Length];
+		var index = 0;
+		for (var i = 0; i < Submarine.Length; i++)
 		{
-			if (!_controller.TryGetMenu("生成潜水艇", out Menu menu))
-			{
-				menu = new Menu("生成潜水艇");
-				var length = Submarine.Length;
-				for (var i = 0; i < length; i++)
-				{
-					menu.AddItem(new SpawnCar(Submarine[i]));
-				}
-				_controller.Register(menu);
-			}
-			return menu;
+			items[index++] = new SpawnCar(Submarine[i].Name, Submarine[i]);
 		}
+		return items;
+	}
 
-		private Menu GetOrCreateSpawnQuadbikeMenu()
+	private ExecuteItem[] GetOrCreateSpawnQuadbikeMenu()
+	{
+		var items = new ExecuteItem[Quadbike.Length];
+		var index = 0;
+		for (var i = 0; i < Quadbike.Length; i++)
 		{
-			if (!_controller.TryGetMenu("生成四轮摩托车", out Menu menu))
-			{
-				menu = new Menu("生成四轮摩托车");
-				var length = Quadbike.Length;
-				for (var i = 0; i < length; i++)
-				{
-					menu.AddItem(new SpawnCar(Quadbike[i]));
-				}
-				_controller.Register(menu);
-			}
-			return menu;
+			items[index++] = new SpawnCar(Quadbike[i].Name, Quadbike[i]);
 		}
+		return items;
+	}
 
-		private Menu GetOrCreateSpawnAmphibiousQuadbikeMenu()
+	private ExecuteItem[] GetOrCreateSpawnAmphibiousQuadbikeMenu()
+	{
+		var items = new ExecuteItem[AmphibiousQuadbike.Length];
+		var index = 0;
+		for (var i = 0; i < AmphibiousQuadbike.Length; i++)
 		{
-			if (!_controller.TryGetMenu("生成水陆四轮摩托车", out Menu menu))
-			{
-				menu = new Menu("生成水陆四轮摩托车");
-				var length = AmphibiousQuadbike.Length;
-				for (var i = 0; i < length; i++)
-				{
-					menu.AddItem(new SpawnCar(AmphibiousQuadbike[i]));
-				}
-				_controller.Register(menu);
-			}
-			return menu;
+			items[index++] = new SpawnCar(AmphibiousQuadbike[i].Name, AmphibiousQuadbike[i]);
 		}
+		return items;
+	}
 
-		private Menu GetOrCreateSpawnBlimpMenu()
+	private ExecuteItem[] GetOrCreateSpawnBlimpMenu()
+	{
+		var items = new ExecuteItem[Blimp.Length];
+		var index = 0;
+		for (var i = 0; i < Blimp.Length; i++)
 		{
-			if (!_controller.TryGetMenu("生成飞艇", out Menu menu))
-			{
-				menu = new Menu("生成飞艇");
-				var length = Blimp.Length;
-				for (var i = 0; i < length; i++)
-				{
-					menu.AddItem(new SpawnCar(Blimp[i]));
-				}
-				_controller.Register(menu);
-			}
-			return menu;
+			items[index++] = new SpawnCar(Blimp[i].Name, Blimp[i]);
 		}
+		return items;
+	}
 
-		private Menu GetOrCreateSpawnBicycleMenu()
+	private ExecuteItem[] GetOrCreateSpawnBicycleMenu()
+	{
+		var items = new ExecuteItem[Bicycle.Length];
+		var index = 0;
+		for (var i = 0; i < Bicycle.Length; i++)
 		{
-			if (!_controller.TryGetMenu("生成自行车", out Menu menu))
-			{
-				menu = new Menu("生成自行车");
-				var length = Bicycle.Length;
-				for (var i = 0; i < length; i++)
-				{
-					menu.AddItem(new SpawnCar(Bicycle[i]));
-				}
-				_controller.Register(menu);
-			}
-			return menu;
+			items[index++] = new SpawnCar(Bicycle[i].Name, Bicycle[i]);
 		}
+		return items;
+	}
 
-		private Menu GetOrCreateSpawnTrainMenu()
+	private ExecuteItem[] GetOrCreateSpawnTrainMenu()
+	{
+		var items = new ExecuteItem[Train.Length];
+		var index = 0;
+		for (var i = 0; i < Train.Length; i++)
 		{
-			if (!_controller.TryGetMenu("生成火车", out Menu menu))
-			{
-				menu = new Menu("生成火车");
-				var length = Train.Length;
-				for (var i = 0; i < length; i++)
-				{
-					menu.AddItem(new SpawnCar(Train[i]));
-				}
-				_controller.Register(menu);
-			}
-			return menu;
+			items[index++] = new SpawnCar(Train[i].Name, Train[i]);
 		}
+		return items;
+	}
 
-		private Menu GetOrCreateSpawnBoatMenu()
+	private ExecuteItem[] GetOrCreateSpawnBoatMenu()
+	{
+		var items = new ExecuteItem[Boat.Length];
+		var index = 0;
+		for (var i = 0; i < Boat.Length; i++)
 		{
-			if (!_controller.TryGetMenu("生成船", out Menu menu))
-			{
-				menu = new Menu("生成船");
-				var length = Boat.Length;
-				for (var i = 0; i < length; i++)
-				{
-					menu.AddItem(new SpawnCar(Boat[i]));
-				}
-				_controller.Register(menu);
-			}
-			return menu;
+			items[index++] = new SpawnCar(Boat[i].Name, Boat[i]);
 		}
+		return items;
+	}
 
-		private Menu GetOrCreateSpawnSubmarinecarMenu()
+	private ExecuteItem[] GetOrCreateSpawnSubmarinecarMenu()
+	{
+		var items = new ExecuteItem[Submarinecar.Length];
+		var index = 0;
+		for (var i = 0; i < Submarinecar.Length; i++)
 		{
-			if (!_controller.TryGetMenu("生成潜水车", out Menu menu))
-			{
-				menu = new Menu("生成潜水车");
-				var length = Submarinecar.Length;
-				for (var i = 0; i < length; i++)
-				{
-					menu.AddItem(new SpawnCar(Submarinecar[i]));
-				}
-				_controller.Register(menu);
-			}
-			return menu;
+			items[index++] = new SpawnCar(Submarinecar[i].Name, Submarinecar[i]);
 		}
+		return items;
+	}
 
-		private Menu GetOrCreateSpawnVehicleMenu()
-		{
-			if (!_controller.TryGetMenu("生成车辆", out Menu menu))
-			{
-				menu = new Menu("生成车辆");
-				menu.AddItem(new SetSpawnCarAndWarpInFlag("设置生成车辆后立即进入到车里"));
-				menu.AddItem(new SubMenu("生成潜水车", GetOrCreateSpawnSubmarinecarMenu));
-				menu.AddItem(new SubMenu("生成汽车", GetOrCreateSpawnCarMenu));
-				menu.AddItem(new SubMenu("生成直升机", GetOrCreateSpawnHelicopterMenu));
-				menu.AddItem(new SubMenu("生成摩托车", GetOrCreateSpawnBikeMenu));
-				menu.AddItem(new SubMenu("生成飞机", GetOrCreateSpawnPlaneMenu));
-				menu.AddItem(new SubMenu("生成船", GetOrCreateSpawnBoatMenu));
-				menu.AddItem(new SubMenu("生成水陆两栖车", GetOrCreateSpawnAmphibiousAutomobileMenu));
-				menu.AddItem(new SubMenu("生成拖车", GetOrCreateSpawnTrailerMenu));
-				menu.AddItem(new SubMenu("生成潜水艇", GetOrCreateSpawnSubmarineMenu));
-				menu.AddItem(new SubMenu("生成四轮摩托车", GetOrCreateSpawnQuadbikeMenu));
-				menu.AddItem(new SubMenu("生成水陆四轮摩托车", GetOrCreateSpawnAmphibiousQuadbikeMenu));
-				menu.AddItem(new SubMenu("生成飞艇", GetOrCreateSpawnBlimpMenu));
-				menu.AddItem(new SubMenu("生成自行车", GetOrCreateSpawnBicycleMenu));
-				menu.AddItem(new SubMenu("生成火车", GetOrCreateSpawnTrainMenu));
-				_controller.Register(menu);
-			}
-			return menu;
-		}
+	private ExecuteItem[] GetOrCreateSpawnVehicleMenu()
+	{
+		return
+		[
+			new SetSpawnCarAndWarpInFlag("设置生成车辆后立即进入到车里"),
+			new SubMenu("生成潜水车", GetOrCreateSpawnSubmarinecarMenu),
+			new SubMenu("生成汽车", GetOrCreateSpawnCarMenu),
+			new SubMenu("生成直升机", GetOrCreateSpawnHelicopterMenu),
+			new SubMenu("生成摩托车", GetOrCreateSpawnBikeMenu),
+			new SubMenu("生成飞机", GetOrCreateSpawnPlaneMenu),
+			new SubMenu("生成船", GetOrCreateSpawnBoatMenu),
+			new SubMenu("生成水陆两栖车", GetOrCreateSpawnAmphibiousAutomobileMenu),
+			new SubMenu("生成拖车", GetOrCreateSpawnTrailerMenu),
+			new SubMenu("生成潜水艇", GetOrCreateSpawnSubmarineMenu),
+			new SubMenu("生成四轮摩托车", GetOrCreateSpawnQuadbikeMenu),
+			new SubMenu("生成水陆四轮摩托车", GetOrCreateSpawnAmphibiousQuadbikeMenu),
+			new SubMenu("生成飞艇", GetOrCreateSpawnBlimpMenu),
+			new SubMenu("生成自行车", GetOrCreateSpawnBicycleMenu),
+			new SubMenu("生成火车", GetOrCreateSpawnTrainMenu),
+		];
+	}
 
-		private Menu GetOrCreateVehicleMenu()
-		{
-			if (!_controller.TryGetMenu("车辆系统", out Menu menu))
-			{
-				menu = new Menu("车辆系统");
-				menu.AddItem(new SubMenu("生成车辆", GetOrCreateSpawnVehicleMenu));
-				menu.AddItem(new GetInCar("进入瞄准的载具"));
-				menu.AddItem(new RandomPaintCar("改变车辆颜色"));
-				menu.AddItem(new MaxUpgradeCar("快速改车"));
-				menu.AddItem(new FixCar("修理车辆"));
-				menu.AddItem(new SafeBelt("安全带"));
-				menu.AddItem(new InvincibleCar("车辆无敌"));
-				menu.AddItem(new InvincibleWheel("防弹车轮"));
-				menu.AddItem(new SetSpeed("车辆加速"));
-				menu.AddItem(new VehicleRockets("车载火箭炮"));
-				_controller.Register(menu);
-			}
-			return menu;
-		}
+	private ExecuteItem[] GetOrCreateVehicleMenu()
+	{
+		return
+		[
+			new SubMenu("生成车辆", GetOrCreateSpawnVehicleMenu),
+			new GetInCar("进入瞄准的载具"),
+			new RandomPaintCar("改变车辆颜色"),
+			new MaxUpgradeCar("快速改车"),
+			new FixCar("修理车辆"),
+			new SafeBelt("安全带"),
+			new InvincibleCar("车辆无敌"),
+			new InvincibleWheel("防弹车轮"),
+			new SetSpeed("车辆加速"),
+			new VehicleRockets("车载火箭炮"),
+		];
 	}
 }

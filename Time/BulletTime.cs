@@ -1,36 +1,35 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Time
+namespace Time;
+
+[Update]
+internal sealed partial class BulletTime
 {
-	internal sealed partial class BulletTime : UpdateableItem
+	[Arg]
+	private readonly float _timeScale;
+
+	[On]
+	private void Activate()
 	{
-		public BulletTime(string title, float timeScale) : base(title)
-		{
-			_timeScale = timeScale;
-		}
+		SET_TIME_SCALE(_timeScale);
+		GlobalValue.SetFloatValue("Time.BulletTime", _timeScale);
+	}
 
-		private readonly float _timeScale;
+	[Off]
+	private void Deactivate()
+	{
+		SET_TIME_SCALE(1.0f);
+		GlobalValue.DeleteFloatValue("Time.BulletTime");
+	}
 
-		protected override void OnActive()
+	[Pending]
+	private void Tick()
+	{
+		var scale = GlobalValue.GetFloatValue("Time.BulletTime", 1.0f);
+		if(scale != _timeScale)
 		{
-			SET_TIME_SCALE(_timeScale);
-			GlobalValue.SetFloatValue("Time.BulletTime", _timeScale);
-		}
-
-		protected override void OnInactive()
-		{
-			SET_TIME_SCALE(1.0f);
-			GlobalValue.DeleteFloatValue("Time.BulletTime");
-		}
-
-		protected override void OnUpdate()
-		{
-			var scale = GlobalValue.GetFloatValue("Time.BulletTime", 1.0f);
-			if(scale != _timeScale)
-			{
-				IsActive = false;
-			}
+			IsActive = false;
 		}
 	}
 }

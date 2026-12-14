@@ -1,17 +1,14 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Other
-{
-	internal sealed class HideHud : UpdateableItem
-	{
-		public HideHud(string caption) : base(caption)
-		{
-		}
+namespace Other;
 
-		protected override void OnUpdate()
-		{
-			HIDE_HUD_AND_RADAR_THIS_FRAME();
-		}
+[Update]
+internal sealed partial class HideHud
+{
+	[Pending]
+	private void Tick()
+	{
+		HIDE_HUD_AND_RADAR_THIS_FRAME();
 	}
 }

@@ -1,17 +1,14 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Player
-{
-	internal sealed class UnlimitedStamina : UpdateableItem
-	{
-		public UnlimitedStamina(string caption) : base(caption)
-		{
-		}
+namespace Player;
 
-		protected override void OnUpdate()
-		{
-			RESET_PLAYER_STAMINA(PlayerID);
-		}
+[Update]
+internal sealed partial class UnlimitedStamina
+{
+	[Pending]
+	private void Tick()
+	{
+		RESET_PLAYER_STAMINA(PlayerID);
 	}
 }

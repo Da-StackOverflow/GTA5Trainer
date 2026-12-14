@@ -1,21 +1,18 @@
-﻿using ScriptUI;
+using ScriptUI;
 using System;
 using static ScriptUI.Functions;
 
-namespace Player
-{
-	internal sealed class UnlimitedAbility : UpdateableItem
-	{
-		public UnlimitedAbility(string caption) : base(caption)
-		{
-		}
+namespace Player;
 
-		protected override void OnUpdate()
+[Update]
+internal sealed partial class UnlimitedAbility
+{
+	[Pending]
+	private void Tick()
+	{
+		if (DOES_ENTITY_EXIST(PlayerPed))
 		{
-			if (DOES_ENTITY_EXIST(PlayerPed))
-			{
-				SPECIAL_ABILITY_CHARGE_LARGE(PlayerID, true, true, 1);
-			}
+			SPECIAL_ABILITY_CHARGE_LARGE(PlayerID, true, true, 1);
 		}
 	}
 }

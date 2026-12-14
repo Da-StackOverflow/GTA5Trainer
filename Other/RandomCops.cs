@@ -1,26 +1,23 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Other
+namespace Other;
+
+[Switch]
+internal sealed partial class RandomCops
 {
-	internal sealed class RandomCops : SwitchItem
+	[On]
+	private void Activate()
 	{
-		public RandomCops(string caption) : base(caption)
+		if (CAN_CREATE_RANDOM_COPS())
 		{
+			SET_CREATE_RANDOM_COPS(true);
 		}
+	}
 
-		protected override
-		void OnActive()
-		{
-			if (CAN_CREATE_RANDOM_COPS())
-			{
-				SET_CREATE_RANDOM_COPS(true);
-			}
-		}
-
-		protected override void OnInactive()
-		{
-			SET_CREATE_RANDOM_COPS(false);
-		}
+	[Off]
+	private void Deactivate()
+	{
+		SET_CREATE_RANDOM_COPS(false);
 	}
 }

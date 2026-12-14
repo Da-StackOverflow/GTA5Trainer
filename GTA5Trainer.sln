@@ -34,6 +34,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Time", "Time\Time.csproj", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Other", "Other\Other.csproj", "{37FAAD9F-27E1-4BBA-9733-1A38F9988935}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CodeGenerator", "CodeGenerator\CodeGenerator.csproj", "{C8F1A4E2-7B33-4D19-A6E0-5F9C2D8B1A47}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Release|x64 = Release|x64
@@ -59,6 +61,8 @@ Global
 		{DE755D91-8BE4-443E-83B3-055A3EDCD9F0}.Release|x64.Build.0 = Release|x64
 		{FC93BD13-8BE6-424F-A452-1685A2571191}.Release|x64.ActiveCfg = Release|x64
 		{FC93BD13-8BE6-424F-A452-1685A2571191}.Release|x64.Build.0 = Release|x64
+		{C8F1A4E2-7B33-4D19-A6E0-5F9C2D8B1A47}.Release|x64.ActiveCfg = Release|Any CPU
+		{C8F1A4E2-7B33-4D19-A6E0-5F9C2D8B1A47}.Release|x64.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

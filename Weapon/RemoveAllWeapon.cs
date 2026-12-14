@@ -1,17 +1,14 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Weapon
-{
-	internal sealed class RemoveAllWeapon : TriggerItem
-	{
-		public RemoveAllWeapon(string caption) : base(caption)
-		{
-		}
+namespace Weapon;
 
-		protected override void OnExecute()
-		{
-			REMOVE_ALL_PED_WEAPONS(PlayerPed, false);
-		}
+[Trigger]
+internal sealed partial class RemoveAllWeapon
+{
+	[On]
+	private void Execute()
+	{
+		REMOVE_ALL_PED_WEAPONS(PlayerPed, false);
 	}
 }

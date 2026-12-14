@@ -1,28 +1,32 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Vehicle
+namespace Vehicle;
+
+[Update]
+internal sealed partial class SafeBelt
 {
-	internal sealed class SafeBelt : UpdateableItem
+	[Ctor]
+	private void EnableByDefault()
 	{
-		public SafeBelt(string caption) : base(caption, true)
-		{
-		}
+		IsActive = true;
+	}
 
-		protected override void OnUpdate()
+	[Pending]
+	private void Tick()
+	{
+		if (DOES_ENTITY_EXIST(PlayerPed))
 		{
-			if (DOES_ENTITY_EXIST(PlayerPed))
-			{
-				SET_PED_CONFIG_FLAG(PlayerPed, PedConfigFlags.WillFlyThruWindscreen, false);
-			}
+			SET_PED_CONFIG_FLAG(PlayerPed, PedConfigFlags.WillFlyThruWindscreen, false);
 		}
+	}
 
-		protected override void OnInactive()
+	[Off]
+	private void Deactivate()
+	{
+		if (DOES_ENTITY_EXIST(PlayerPed))
 		{
-			if (DOES_ENTITY_EXIST(PlayerPed))
-			{
-				SET_PED_CONFIG_FLAG(PlayerPed, PedConfigFlags.WillFlyThruWindscreen, true);
-			}
+			SET_PED_CONFIG_FLAG(PlayerPed, PedConfigFlags.WillFlyThruWindscreen, true);
 		}
 	}
 }

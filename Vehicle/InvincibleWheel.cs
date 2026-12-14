@@ -1,54 +1,53 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Vehicle
+namespace Vehicle;
+
+[Update]
+internal sealed partial class InvincibleWheel
 {
-	internal sealed class InvincibleWheel : UpdateableItem
+	private int _preVeh = -1;
+
+	[On]
+	private void Activate()
 	{
-		private int _preVeh = -1;
-		public InvincibleWheel(string caption) : base(caption)
+		if (DOES_ENTITY_EXIST(PlayerPed) && IS_PED_IN_ANY_VEHICLE(PlayerPed, true))
 		{
+			int veh = GET_VEHICLE_PED_IS_USING(PlayerPed);
+			SET_VEHICLE_TYRES_CAN_BURST(veh, false);
+			SET_VEHICLE_WHEELS_CAN_BREAK(veh, false);
+			SET_VEHICLE_HAS_STRONG_AXLES(veh, true);
+			_preVeh = veh;
 		}
+	}
 
-		protected override
-		void OnActive()
+	[Pending]
+	private void Tick()
+	{
+		if (DOES_ENTITY_EXIST(PlayerPed) && IS_PED_IN_ANY_VEHICLE(PlayerPed, true))
 		{
-			if (DOES_ENTITY_EXIST(PlayerPed) && IS_PED_IN_ANY_VEHICLE(PlayerPed, true))
+			int veh = GET_VEHICLE_PED_IS_USING(PlayerPed);
+			if (veh == _preVeh)
 			{
-				int veh = GET_VEHICLE_PED_IS_USING(PlayerPed);
-				SET_VEHICLE_TYRES_CAN_BURST(veh, false);
-				SET_VEHICLE_WHEELS_CAN_BREAK(veh, false);
-				SET_VEHICLE_HAS_STRONG_AXLES(veh, true);
-				_preVeh = veh;
+				return;
 			}
+			SET_VEHICLE_TYRES_CAN_BURST(veh, false);
+			SET_VEHICLE_WHEELS_CAN_BREAK(veh, false);
+			SET_VEHICLE_HAS_STRONG_AXLES(veh, true);
+			_preVeh = veh;
 		}
+	}
 
-		protected override void OnUpdate()
+	[Off]
+	private void Deactivate()
+	{
+		if (DOES_ENTITY_EXIST(PlayerPed) && IS_PED_IN_ANY_VEHICLE(PlayerPed, true))
 		{
-			if (DOES_ENTITY_EXIST(PlayerPed) && IS_PED_IN_ANY_VEHICLE(PlayerPed, true))
-			{
-				int veh = GET_VEHICLE_PED_IS_USING(PlayerPed);
-				if (veh == _preVeh)
-				{
-					return;
-				}
-				SET_VEHICLE_TYRES_CAN_BURST(veh, false);
-				SET_VEHICLE_WHEELS_CAN_BREAK(veh, false);
-				SET_VEHICLE_HAS_STRONG_AXLES(veh, true);
-				_preVeh = veh;
-			}
+			int veh = GET_VEHICLE_PED_IS_USING(PlayerPed);
+			SET_VEHICLE_TYRES_CAN_BURST(veh, true);
+			SET_VEHICLE_WHEELS_CAN_BREAK(veh, true);
+			SET_VEHICLE_HAS_STRONG_AXLES(veh, false);
 		}
-
-		protected override void OnInactive()
-		{
-			if (DOES_ENTITY_EXIST(PlayerPed) && IS_PED_IN_ANY_VEHICLE(PlayerPed, true))
-			{
-				int veh = GET_VEHICLE_PED_IS_USING(PlayerPed);
-				SET_VEHICLE_TYRES_CAN_BURST(veh, true);
-				SET_VEHICLE_WHEELS_CAN_BREAK(veh, true);
-				SET_VEHICLE_HAS_STRONG_AXLES(veh, false);
-			}
-			_preVeh = -1;
-		}
+		_preVeh = -1;
 	}
 }

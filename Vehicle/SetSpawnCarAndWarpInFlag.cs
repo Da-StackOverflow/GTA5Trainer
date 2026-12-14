@@ -1,22 +1,20 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Vehicle
+namespace Vehicle;
+
+[Switch]
+internal sealed partial class SetSpawnCarAndWarpInFlag
 {
-	internal sealed class SetSpawnCarAndWarpInFlag : SwitchItem
+	[On]
+	private void Activate()
 	{
-		public SetSpawnCarAndWarpInFlag(string caption) : base(caption)
-		{
-		}
+		GlobalValue.SetBoolValue("Vehicle.SetSpawnCarAndWarpInFlag.WrapInWhenCarSpawned", true);
+	}
 
-		protected override void OnActive()
-		{
-			GlobalValue.SetBoolValue("Vehicle.SetSpawnCarAndWarpInFlag.WrapInWhenCarSpawned", true);
-		}
-
-		protected override void OnInactive()
-		{
-			GlobalValue.SetBoolValue("Vehicle.SetSpawnCarAndWarpInFlag.WrapInWhenCarSpawned", false);
-		}
+	[Off]
+	private void Deactivate()
+	{
+		GlobalValue.SetBoolValue("Vehicle.SetSpawnCarAndWarpInFlag.WrapInWhenCarSpawned", false);
 	}
 }

@@ -1,20 +1,17 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Player
-{
-	internal sealed class ClearWanted : TriggerItem
-	{
-		public ClearWanted(string caption) : base(caption)
-		{
-		}
+namespace Player;
 
-		protected override void OnExecute()
+[Trigger]
+internal sealed partial class ClearWanted
+{
+	[On]
+	private void Execute()
+	{
+		if (DOES_ENTITY_EXIST(PlayerPed))
 		{
-			if (DOES_ENTITY_EXIST(PlayerPed))
-			{
-				CLEAR_PLAYER_WANTED_LEVEL(PlayerID);
-			}
+			CLEAR_PLAYER_WANTED_LEVEL(PlayerID);
 		}
 	}
 }

@@ -1,37 +1,36 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Player
+namespace Player;
+
+[Update]
+internal sealed partial class PlayerInvincible
 {
-	internal sealed class PlayerInvincible : UpdateableItem
+	[On]
+	private void Activate()
 	{
-		public PlayerInvincible(string caption) : base(caption)
+		if (DOES_ENTITY_EXIST(PlayerPed))
 		{
-		}
-
-		protected override void OnActive()
-		{
-			if (DOES_ENTITY_EXIST(PlayerPed))
-			{
-				SET_PLAYER_INVINCIBLE(PlayerID, true);
-			}
-		}
-
-		protected override void OnUpdate()
-		{
-			if (DOES_ENTITY_EXIST(PlayerPed))
-			{
-				SET_PLAYER_INVINCIBLE(PlayerID, true);
-			}
-		}
-
-		protected override void OnInactive()
-		{
-			if (DOES_ENTITY_EXIST(PlayerPed))
-			{
-				SET_PLAYER_INVINCIBLE(PlayerID, false);
-			}
+			SET_PLAYER_INVINCIBLE(PlayerID, true);
 		}
 	}
 
+	[Pending]
+	private void Tick()
+	{
+		if (DOES_ENTITY_EXIST(PlayerPed))
+		{
+			SET_PLAYER_INVINCIBLE(PlayerID, true);
+		}
+	}
+
+	[Off]
+	private void Deactivate()
+	{
+		if (DOES_ENTITY_EXIST(PlayerPed))
+		{
+			SET_PLAYER_INVINCIBLE(PlayerID, false);
+		}
+	}
 }
+

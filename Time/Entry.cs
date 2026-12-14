@@ -1,43 +1,36 @@
-﻿using ScriptUI;
+using ScriptUI;
 
-namespace Time
+namespace Time;
+
+public class Entry : AScriptEntry
 {
-	public class Entry : AScriptEntry
+	protected override void OnInit()
 	{
-		protected override void OnInit()
-		{
-			Log.Info("Time OnInit");
-			_controller.MainMenu.AddItem(new SubMenu("时间系统", GetOrCreateTimeMenu));
-		}
+		Log.Info("Time OnInit");
+		_controller.MainMenu.AddItem(new SubMenu("时间系统", GetOrCreateTimeMenu));
+	}
 
-		private Menu GetOrCreateTimeMenu()
-		{
-			if (!_controller.TryGetMenu("时间系统", out Menu menu))
-			{
-				menu = new Menu("时间系统");
-				menu.AddItem(new SubMenu("子弹时间", GetOrCreateBulletTimeMenu));
-				menu.AddItem(new TimeModify("前进一小时", 1));
-				menu.AddItem(new TimeModify("后退一小时", -1));
-				menu.AddItem(new TimePause("暂停时间"));
-				menu.AddItem(new TimeSynced("真实时间"));
-				_controller.Register(menu);
-			}
-			return menu;
-		}
+	private ExecuteItem[] GetOrCreateTimeMenu()
+	{
+		return
+		[
+			new SubMenu("子弹时间", GetOrCreateBulletTimeMenu),
+			new TimeModify("前进一小时", 1),
+			new TimeModify("后退一小时", -1),
+			new TimePause("暂停时间"),
+			new TimeSynced("真实时间"),
+		];
+	}
 
-		private Menu GetOrCreateBulletTimeMenu()
-		{
-			if (!_controller.TryGetMenu("子弹时间", out Menu menu))
-			{
-				menu = new Menu("子弹时间");
-				menu.AddItem(new BulletTime("放慢5倍", 0.2f));
-				menu.AddItem(new BulletTime("放慢2倍", 0.5f));
-				menu.AddItem(new BulletTime("放慢3倍", 0.3333f));
-				menu.AddItem(new BulletTime("放慢4倍", 0.25f));
-				menu.AddItem(new BulletTime("放慢10倍", 0.1f));
-				_controller.Register(menu);
-			}
-			return menu;
-		}
+	private ExecuteItem[] GetOrCreateBulletTimeMenu()
+	{
+		return
+		[
+			new BulletTime("放慢5倍", 0.2f),
+			new BulletTime("放慢2倍", 0.5f),
+			new BulletTime("放慢3倍", 0.3333f),
+			new BulletTime("放慢4倍", 0.25f),
+			new BulletTime("放慢10倍", 0.1f),
+		];
 	}
 }

@@ -1,24 +1,21 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Player
-{
-	internal sealed class NeverWanted : UpdateableItem
-	{
-		public NeverWanted(string caption) : base(caption)
-		{
-		}
+namespace Player;
 
-		protected override void OnUpdate()
+[Update]
+internal sealed partial class NeverWanted
+{
+	[Pending]
+	private void Tick()
+	{
+		if (DOES_ENTITY_EXIST(PlayerPed))
 		{
-			if (DOES_ENTITY_EXIST(PlayerPed))
-			{
-				CLEAR_PLAYER_WANTED_LEVEL(PlayerID);
-			}
-			for (int i = 1; i <= 46; i++)
-			{
-				SUPPRESS_CRIME_THIS_FRAME(PlayerID, i);
-			}
+			CLEAR_PLAYER_WANTED_LEVEL(PlayerID);
+		}
+		for (int i = 1; i <= 46; i++)
+		{
+			SUPPRESS_CRIME_THIS_FRAME(PlayerID, i);
 		}
 	}
 }

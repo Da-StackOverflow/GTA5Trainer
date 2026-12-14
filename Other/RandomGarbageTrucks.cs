@@ -1,23 +1,20 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Other
+namespace Other;
+
+[Switch]
+internal sealed partial class RandomGarbageTrucks
 {
-	internal sealed class RandomGarbageTrucks : SwitchItem
+	[On]
+	private void Activate()
 	{
-		public RandomGarbageTrucks(string caption) : base(caption)
-		{
-		}
+		SET_GARBAGE_TRUCKS(true);
+	}
 
-		protected override
-		void OnActive()
-		{
-			SET_GARBAGE_TRUCKS(true);
-		}
-
-		protected override void OnInactive()
-		{
-			SET_GARBAGE_TRUCKS(false);
-		}
+	[Off]
+	private void Deactivate()
+	{
+		SET_GARBAGE_TRUCKS(false);
 	}
 }

@@ -1,23 +1,20 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Weapon
+namespace Weapon;
+
+[Trigger]
+internal sealed partial class UpdateWeapon
 {
-	internal sealed class UpdateWeapon : TriggerItem
+	public ItemInfo ComponentInfo { get; set; }
+
+	[On]
+	private unsafe void Execute()
 	{
-		public UpdateWeapon() : base("")
+		uint weaponHash = 0;
+		if (GET_CURRENT_PED_WEAPON(PlayerPed, &weaponHash, true))
 		{
-		}
-
-		public ItemInfo ComponentInfo { get; set; }
-
-		protected unsafe override void OnExecute()
-		{
-			uint weaponHash = 0;
-			if (GET_CURRENT_PED_WEAPON(PlayerPed, &weaponHash, true))
-			{
-				GIVE_WEAPON_COMPONENT_TO_PED(PlayerPed, weaponHash, GET_HASH_KEY(ComponentInfo.HashKey));
-			}
+			GIVE_WEAPON_COMPONENT_TO_PED(PlayerPed, weaponHash, GET_HASH_KEY(ComponentInfo.HashKey));
 		}
 	}
 }

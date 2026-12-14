@@ -1,30 +1,28 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Weather
+namespace Weather;
+
+[Update]
+internal sealed partial class StandChangedWeather
 {
-	internal sealed class StandChangedWeather : UpdateableItem
+	private string _preWeather = "";
+
+	[Pending]
+	private void Tick()
 	{
-		private string _preWeather;
-		public StandChangedWeather(string caption) : base(caption)
+		var nowWeather = GlobalValue.GetStringValue("Weather.Weather.CurrentWeather");
+		if (_preWeather != nowWeather)
 		{
-			_preWeather = "";
+			_preWeather = nowWeather;
+			SET_OVERRIDE_WEATHER(_preWeather);
 		}
+	}
 
-		protected override void OnUpdate()
-		{
-			var nowWeather = GlobalValue.GetStringValue("Weather.Weather.CurrentWeather");
-			if (_preWeather != nowWeather)
-			{
-				_preWeather = nowWeather;
-				SET_OVERRIDE_WEATHER(_preWeather);
-			}
-		}
-
-		protected override void OnInactive()
-		{
-			GlobalValue.DeleteStringValue("Weather.Weather.CurrentWeather");
-			_preWeather = "";
-		}
+	[Off]
+	private void Deactivate()
+	{
+		GlobalValue.DeleteStringValue("Weather.Weather.CurrentWeather");
+		_preWeather = "";
 	}
 }

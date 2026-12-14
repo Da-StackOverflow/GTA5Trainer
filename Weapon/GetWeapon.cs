@@ -1,19 +1,17 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Weapon
-{
-	internal sealed class GetWeapon : TriggerItem
-	{
-		private readonly ItemInfo _weaponInfo;
-		public GetWeapon(ItemInfo weaponInfo) : base(weaponInfo.Name)
-		{
-			_weaponInfo = weaponInfo;
-		}
+namespace Weapon;
 
-		protected override void OnExecute()
-		{
-			GIVE_WEAPON_TO_PED(PlayerPed, GET_HASH_KEY(_weaponInfo.HashKey), 9999, false, true);
-		}
+[Trigger]
+internal sealed partial class GetWeapon
+{
+	[Arg]
+	private readonly ItemInfo _weaponInfo;
+
+	[On]
+	private void Execute()
+	{
+		GIVE_WEAPON_TO_PED(PlayerPed, GET_HASH_KEY(_weaponInfo.HashKey), 9999, false, true);
 	}
 }

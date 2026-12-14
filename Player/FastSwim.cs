@@ -1,44 +1,44 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Player
+namespace Player;
+
+[Update]
+internal sealed partial class FastSwim
 {
-	internal sealed class FastSwim : UpdateableItem
+	private int _lastPlayerPed = -1;
+
+	[On]
+	private void Activate()
 	{
-		private int _lastPlayerPed = -1;
-		public FastSwim(string caption) : base(caption)
+		if (DOES_ENTITY_EXIST(PlayerPed))
 		{
+			SET_SWIM_MULTIPLIER_FOR_PLAYER(PlayerID, 1.49f);
+			_lastPlayerPed = PlayerPed;
 		}
+	}
 
-		protected override void OnActive()
+	[Pending]
+	private void Tick()
+	{
+		if (_lastPlayerPed == PlayerPed)
 		{
-			if (DOES_ENTITY_EXIST(PlayerPed))
-			{
-				SET_SWIM_MULTIPLIER_FOR_PLAYER(PlayerID, 1.49f);
-				_lastPlayerPed = PlayerPed;
-			}
+			return;
 		}
+		if (DOES_ENTITY_EXIST(PlayerPed))
+		{
+			SET_SWIM_MULTIPLIER_FOR_PLAYER(PlayerID, 1.49f);
+			_lastPlayerPed = PlayerPed;
+		}
+	}
 
-		protected override void OnUpdate()
+	[Off]
+	private void Deactivate()
+	{
+		if (DOES_ENTITY_EXIST(PlayerPed))
 		{
-			if (_lastPlayerPed == PlayerPed)
-			{
-				return;
-			}
-			if (DOES_ENTITY_EXIST(PlayerPed))
-			{
-				SET_SWIM_MULTIPLIER_FOR_PLAYER(PlayerID, 1.49f);
-				_lastPlayerPed = PlayerPed;
-			}
+			SET_SWIM_MULTIPLIER_FOR_PLAYER(PlayerID, 1.0f);
 		}
-
-		protected override void OnInactive()
-		{
-			if (DOES_ENTITY_EXIST(PlayerPed))
-			{
-				SET_SWIM_MULTIPLIER_FOR_PLAYER(PlayerID, 1.0f);
-			}
-			_lastPlayerPed = -1;
-		}
+		_lastPlayerPed = -1;
 	}
 }

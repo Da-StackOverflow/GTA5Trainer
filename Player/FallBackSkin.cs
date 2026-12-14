@@ -1,18 +1,15 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Player
-{
-	internal sealed class FallBackSkin : TriggerItem
-	{
-		public FallBackSkin(string caption) : base(caption)
-		{
-		}
+namespace Player;
 
-		protected override void OnExecute()
-		{
-			SET_PED_DEFAULT_COMPONENT_VARIATION(PlayerPed);
-			GlobalValue.SetBoolValue("Player.ChangeSkin.ChangedSkin", false);
-		}
+[Trigger]
+internal sealed partial class FallBackSkin
+{
+	[On]
+	private void Execute()
+	{
+		SET_PED_DEFAULT_COMPONENT_VARIATION(PlayerPed);
+		GlobalValue.SetBoolValue("Player.ChangeSkin.ChangedSkin", false);
 	}
 }

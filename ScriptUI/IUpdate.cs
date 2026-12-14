@@ -1,7 +1,6 @@
-﻿namespace ScriptUI
+namespace ScriptUI;
+
+internal interface IUpdate
 {
-	internal interface IUpdate
-	{
-		public void Update();
-	}
+	public void Update();
 }

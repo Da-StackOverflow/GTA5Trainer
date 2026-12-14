@@ -1,44 +1,44 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Player
+namespace Player;
+
+[Update]
+internal sealed partial class EveryOneIgnorePlayer
 {
-	internal sealed class EveryOneIgnorePlayer : UpdateableItem
+	private int _lastPlayerPed = -1;
+
+	[On]
+	private void Activate()
 	{
-		private int _lastPlayerPed = -1;
-		public EveryOneIgnorePlayer(string caption) : base(caption)
+		if (DOES_ENTITY_EXIST(PlayerPed))
 		{
+			SET_EVERYONE_IGNORE_PLAYER(PlayerID, true);
+			_lastPlayerPed = PlayerPed;
 		}
+	}
 
-		protected override void OnActive()
+	[Pending]
+	private void Tick()
+	{
+		if (_lastPlayerPed == PlayerPed)
 		{
-			if (DOES_ENTITY_EXIST(PlayerPed))
-			{
-				SET_EVERYONE_IGNORE_PLAYER(PlayerID, true);
-				_lastPlayerPed = PlayerPed;
-			}
+			return;
 		}
+		if (DOES_ENTITY_EXIST(PlayerPed))
+		{
+			SET_EVERYONE_IGNORE_PLAYER(PlayerID, true);
+			_lastPlayerPed = PlayerPed;
+		}
+	}
 
-		protected override void OnUpdate()
+	[Off]
+	private void Deactivate()
+	{
+		if (DOES_ENTITY_EXIST(PlayerPed))
 		{
-			if (_lastPlayerPed == PlayerPed)
-			{
-				return;
-			}
-			if (DOES_ENTITY_EXIST(PlayerPed))
-			{
-				SET_EVERYONE_IGNORE_PLAYER(PlayerID, true);
-				_lastPlayerPed = PlayerPed;
-			}
+			SET_EVERYONE_IGNORE_PLAYER(PlayerID, false);
 		}
-
-		protected override void OnInactive()
-		{
-			if (DOES_ENTITY_EXIST(PlayerPed))
-			{
-				SET_EVERYONE_IGNORE_PLAYER(PlayerID, false);
-			}
-			_lastPlayerPed = -1;
-		}
+		_lastPlayerPed = -1;
 	}
 }

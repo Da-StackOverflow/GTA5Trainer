@@ -1,17 +1,14 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Player
-{
-	internal sealed class RestoreBreath : TriggerItem
-	{
-		public RestoreBreath(string caption) : base(caption)
-		{
-		}
+namespace Player;
 
-		protected override void OnExecute()
-		{
-			SET_PLAYER_UNDERWATER_BREATH_PERCENT_REMAINING(PlayerID, 100.0f);
-		}
+[Trigger]
+internal sealed partial class RestoreBreath
+{
+	[On]
+	private void Execute()
+	{
+		SET_PLAYER_UNDERWATER_BREATH_PERCENT_REMAINING(PlayerID, 100.0f);
 	}
 }

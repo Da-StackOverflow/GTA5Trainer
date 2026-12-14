@@ -1,23 +1,20 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Other
+namespace Other;
+
+[Switch]
+internal sealed partial class RandomTrains
 {
-	internal sealed class RandomTrains : SwitchItem
+	[On]
+	private void Activate()
 	{
-		public RandomTrains(string caption) : base(caption)
-		{
-		}
+		SET_RANDOM_TRAINS(true);
+	}
 
-		protected override
-	void OnActive()
-		{
-			SET_RANDOM_TRAINS(true);
-		}
-
-		protected override void OnInactive()
-		{
-			SET_RANDOM_TRAINS(false);
-		}
+	[Off]
+	private void Deactivate()
+	{
+		SET_RANDOM_TRAINS(false);
 	}
 }

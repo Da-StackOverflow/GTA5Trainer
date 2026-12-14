@@ -1,19 +1,17 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Player
+namespace Player;
+
+[Trigger]
+internal partial class RestoreAbility
 {
-	internal class RestoreAbility : TriggerItem
+	[On]
+	private void Execute()
 	{
-		public RestoreAbility(string caption) : base(caption)
+		if (DOES_ENTITY_EXIST(PlayerPed))
 		{
-		}
-		protected override void OnExecute()
-		{
-			if (DOES_ENTITY_EXIST(PlayerPed))
-			{
-				SPECIAL_ABILITY_CHARGE_LARGE(PlayerID, true, true, 1);
-			}
+			SPECIAL_ABILITY_CHARGE_LARGE(PlayerID, true, true, 1);
 		}
 	}
 }

@@ -1,20 +1,17 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Weapon
-{
-	internal sealed class ExplosiveAmmo : UpdateableItem
-	{
-		public ExplosiveAmmo(string caption) : base(caption)
-		{
-		}
+namespace Weapon;
 
-		protected override void OnUpdate()
+[Update]
+internal sealed partial class ExplosiveAmmo
+{
+	[Pending]
+	private void Tick()
+	{
+		if (DOES_ENTITY_EXIST(PlayerPed))
 		{
-			if (DOES_ENTITY_EXIST(PlayerPed))
-			{
-				SET_EXPLOSIVE_AMMO_THIS_FRAME(PlayerID);
-			}
+			SET_EXPLOSIVE_AMMO_THIS_FRAME(PlayerID);
 		}
 	}
 }

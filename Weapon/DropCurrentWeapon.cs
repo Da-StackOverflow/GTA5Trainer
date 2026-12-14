@@ -1,22 +1,19 @@
-﻿using ScriptUI;
+using ScriptUI;
 using static ScriptUI.Functions;
 
-namespace Weapon
+namespace Weapon;
+
+
+[Trigger]
+internal sealed partial class DropCurrentWeapon
 {
-
-	internal sealed class DropCurrentWeapon : TriggerItem
+	[On]
+	private unsafe void Execute()
 	{
-		public DropCurrentWeapon(string caption) : base(caption)
+		uint weaponHash = 0;
+		if (GET_CURRENT_PED_WEAPON(PlayerPed, &weaponHash, true))
 		{
-		}
-
-		protected unsafe override void OnExecute()
-		{
-			uint weaponHash = 0;
-			if (GET_CURRENT_PED_WEAPON(PlayerPed, &weaponHash, true))
-			{
-				REMOVE_WEAPON_FROM_PED(PlayerPed, weaponHash);
-			}
+			REMOVE_WEAPON_FROM_PED(PlayerPed, weaponHash);
 		}
 	}
 }
